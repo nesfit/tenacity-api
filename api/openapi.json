@@ -1,0 +1,428 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Tenacity.Blockchain.Api",
+  "description": "This service provides API for the Tenacity project.",
+  "version": "0.0.0"
+ },
+ "paths": {
+  "/v2/PIU": {
+   "get": {
+    "tags": [
+     "PIU"
+    ],
+    "summary": "Get information about all PIUs in the network",
+    "operationId": "controller.annotateUsecase[...]2",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/V2GetPIUsOutput"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "PIU"
+    ],
+    "summary": "Set information for current PIU",
+    "operationId": "controller.annotateUsecase[...]",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/V2SetPIUInfoInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/PNR": {
+   "get": {
+    "tags": [
+     "PNR"
+    ],
+    "summary": "Get filtered PNRs",
+    "operationId": "controller.annotateUsecase[...]3",
+    "parameters": [
+     {
+      "name": "start",
+      "in": "query",
+      "description": "Start of time period",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "Start of time period",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "end",
+      "in": "query",
+      "description": "End of time period",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "End of time period",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "state",
+      "in": "query",
+      "description": "State of the PNR",
+      "required": false,
+      "schema": {
+       "enum": [
+        "Pending",
+        "Ack",
+        "Nack"
+       ],
+       "type": "string",
+       "description": "State of the PNR"
+      }
+     },
+     {
+      "name": "requestingPIU",
+      "in": "query",
+      "description": "Id of requesting PIU",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "Id of requesting PIU"
+      }
+     },
+     {
+      "name": "respondingPIU",
+      "in": "query",
+      "description": "Id of responding PIU",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "Id of responding PIU"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/V2GetPNRsOutput"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v2/PNR/confirm": {
+   "post": {
+    "tags": [
+     "PNR"
+    ],
+    "summary": "Confirm the reception of PNR data",
+    "operationId": "controller.annotateUsecase[...]7",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/V2ConfirmPNRInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/PNR/request": {
+   "post": {
+    "tags": [
+     "PNR"
+    ],
+    "summary": "Submit a new PNR request",
+    "operationId": "controller.annotateUsecase[...]4",
+    "parameters": [
+     {
+      "name": "respondingPIU",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/V2NewPNRRequestInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/V2NewPNRRequestOutput"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v2/PNR/response/ack": {
+   "post": {
+    "tags": [
+     "PNR"
+    ],
+    "summary": "Respond to a PNR request with an Ack",
+    "operationId": "controller.annotateUsecase[...]5",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/V2SubmitPNRResponseInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/PNR/response/nack": {
+   "post": {
+    "tags": [
+     "PNR"
+    ],
+    "summary": "Respond to a PNR request with an Nack",
+    "operationId": "controller.annotateUsecase[...]6",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/V2SubmitPNRResponseInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/PNR/terminate": {
+   "post": {
+    "tags": [
+     "PNR"
+    ],
+    "summary": "Mark a PNR request as terminated and purge sensitive data.",
+    "operationId": "controller.annotateUsecase[...]8",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "V2ConfirmPNRInput": {
+    "required": [
+     "requestId"
+    ],
+    "type": "object",
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "V2GetPIUsOutput": {
+    "type": "array",
+    "items": {
+     "$ref": "#/components/schemas/V2PIU"
+    },
+    "nullable": true
+   },
+   "V2GetPNRsOutput": {
+    "type": "array",
+    "items": {
+     "$ref": "#/components/schemas/V2PNR"
+    },
+    "nullable": true
+   },
+   "V2NewPNRRequestInput": {
+    "required": [
+     "requestData"
+    ],
+    "type": "object",
+    "properties": {
+     "requestData": {}
+    }
+   },
+   "V2NewPNRRequestOutput": {
+    "required": [
+     "requestId"
+    ],
+    "type": "object",
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "V2PIU": {
+    "required": [
+     "id"
+    ],
+    "type": "object",
+    "properties": {
+     "adminEmail": {
+      "type": "string",
+      "description": "Email of Administrator"
+     },
+     "id": {
+      "type": "string",
+      "description": "ID is a unique string that identifies a PIU."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of PIU"
+     }
+    }
+   },
+   "V2PNR": {
+    "required": [
+     "requestId",
+     "requestingPIU",
+     "respondingPIU",
+     "state",
+     "requestData",
+     "responseData",
+     "pnrHashes"
+    ],
+    "type": "object",
+    "properties": {
+     "pnrHashes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Hashes of PNRs included in response",
+      "nullable": true
+     },
+     "requestData": {
+      "description": "PNR Request Data"
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Id of PNR",
+      "format": "uuid"
+     },
+     "requestTimestamp": {
+      "type": "string",
+      "description": "Timestamp of request",
+      "format": "date-time"
+     },
+     "requestingPIU": {
+      "type": "string",
+      "description": "Id of requesting PIU"
+     },
+     "respondingPIU": {
+      "type": "string",
+      "description": "Id of responding PIU"
+     },
+     "responseData": {
+      "description": "PNR Response Data"
+     },
+     "responseTimestamp": {
+      "type": "string",
+      "description": "Timestamp of response",
+      "format": "date-time"
+     },
+     "state": {
+      "enum": [
+       "Pending",
+       "PendingConfirmed",
+       "Ack",
+       "AckConfirmed",
+       "Nack",
+       "NackConfirmed",
+       "Terminated"
+      ],
+      "type": "string",
+      "description": "State of the PNR"
+     }
+    }
+   },
+   "V2SetPIUInfoInput": {
+    "type": "object",
+    "properties": {
+     "adminEmail": {
+      "type": "string",
+      "description": "Email of Administrator"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of PIU"
+     }
+    }
+   },
+   "V2SubmitPNRResponseInput": {
+    "required": [
+     "requestId",
+     "responseData"
+    ],
+    "type": "object",
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "responseData": {}
+    }
+   }
+  }
+ }
+}

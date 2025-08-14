@@ -1,0 +1,24 @@
+{
+  "host": {
+    "address": "127.0.0.1",
+    "port": "8080"
+  },
+  "api": {
+    "implementation": "inprocess",
+    "http": {
+      "peers": {
+        "greece": "http://127.0.0.1:8081",
+        "cyprus": "http://127.0.0.1:8082"
+      }
+    }
+  },
+  "logging": {
+    "level": "debug"
+  },
+  "tenacity": {
+    "id": "brno",
+    "name": "Brno University of Technology",
+    "adminemail": "admin@brno.local",
+    "retentionperioddays": 120
+  }
+}
